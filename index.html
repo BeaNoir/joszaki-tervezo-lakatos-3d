@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerítéstervező 2D/3D | Jószaki</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --naran: #f97316;
+    --naran-s: #ea6c10;
+    --sotet: #0f172a;
+    --szurke: #64748b;
+    --vszurke: #e2e8f0;
+    --hatter: #f8fafc;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--hatter);
+    color: var(--sotet);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: white;
+    border-bottom: 1px solid var(--vszurke);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header .logo {
+    width: 36px; height: 36px;
+    background: var(--naran);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+  }
+  header h1 { font-size: 16px; font-weight: 700; }
+  header small { font-size: 12px; color: var(--szurke); display: block; }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  @media (min-width: 900px) {
+    main {
+      grid-template-columns: 320px 1fr;
+      grid-template-rows: 1fr;
+    }
+  }
+
+  /* PANEL */
+  .panel {
+    background: white;
+    border-right: 1px solid var(--vszurke);
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(100vh - 60px);
+  }
+
+  .panel h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sotet);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--vszurke);
+  }
+
+  .panel h2:not(:first-child) { margin-top: 20px; }
+
+  .mezo {
+    margin-bottom: 12px;
+  }
+  .mezo label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--szurke);
+    margin-bottom: 4px;
+  }
+  .mezo .ertek {
+    float: right;
+    font-weight: 700;
+    color: var(--naran);
+  }
+  .mezo input[type="range"] {
+    width: 100%;
+    accent-color: var(--naran);
+    cursor: pointer;
+  }
+  .mezo select, .mezo input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--vszurke);
+    border-radius: 6px;
+    font-size: 13px;
+    background: white;
+    outline: none;
+  }
+  .mezo select:focus, .mezo input:focus { border-color: var(--naran); }
+
+  .szinek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .szin-gomb {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .szin-gomb:hover { transform: scale(1.1); }
+  .szin-gomb.aktiv { border-color: var(--naran); transform: scale(1.15); }
+
+  .tipusok {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .tipus-gomb {
+    padding: 8px;
+    border: 1.5px solid var(--vszurke);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--szurke);
+    transition: all .15s;
+  }
+  .tipus-gomb:hover { border-color: var(--naran); }
+  .tipus-gomb.aktiv { background: var(--naran); color: white; border-color: var(--naran); }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--hatter);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .toggle input { accent-color: var(--naran); width: 16px; height: 16px; }
+  .toggle span { font-size: 13px; color: var(--sotet); }
+
+  /* MEGJELENÍTŐ */
+  .megjelenito {
+    display: flex;
+    flex-direction: column;
+    background: var(--hatter);
+  }
+
+  .nezet-valaszto {
+    display: flex;
+    padding: 10px;
+    gap: 6px;
+    background: white;
+    border-bottom: 1px solid var(--vszurke);
+  }
+  .nezet-gomb {
+    padding: 8px 18px;
+    border: 1.5px solid var(--vszurke);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--szurke);
+    transition: all .15s;
+  }
+  .nezet-gomb:hover { border-color: var(--naran); }
+  .nezet-gomb.aktiv { background: var(--sotet); color: white; border-color: var(--sotet); }
+
+  .nezet-tartaly {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nezet {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nezet.rejtett { display: none; }
+
+  #svg-keret {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+  }
+
+  #svg-keret svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  #canvas-3d {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ÖSSZEFOGLALÓ */
+  .osszegzes {
+    background: white;
+    border-top: 1px solid var(--vszurke);
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    font-size: 12px;
+  }
+  .osszegzes-mezo {
+    text-align: center;
+  }
+  .osszegzes-mezo small {
+    display: block;
+    color: var(--szurke);
+    font-size: 11px;
+  }
+  .osszegzes-mezo strong {
+    color: var(--sotet);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .tipp {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, .85);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">&#9632;</div>
+  <div>
+    <h1>Kerítéstervező – 2D / 3D</h1>
+    <small>Jószaki · Szerkezetlakatos</small>
+  </div>
+</header>
+
+<main>
+
+  <!-- BEÁLLÍTÁSOK -->
+  <aside class="panel">
+    <h2>Méretek</h2>
+
+    <div class="mezo">
+      <label>Kerítés hossza <span class="ertek" id="l-hossz">20 m</span></label>
+      <input type="range" id="hossz" min="3" max="60" step="0.5" value="20">
+    </div>
+
+    <div class="mezo">
+      <label>Magasság <span class="ertek" id="l-magassag">1,8 m</span></label>
+      <input type="range" id="magassag" min="0.8" max="2.5" step="0.1" value="1.8">
+    </div>
+
+    <div class="mezo">
+      <label>Oszloptávolság <span class="ertek" id="l-oszloptav">2,5 m</span></label>
+      <input type="range" id="oszloptav" min="1.5" max="4" step="0.25" value="2.5">
+    </div>
+
+    <h2>Kerítéstípus</h2>
+    <div class="tipusok" id="tipusok">
+      <button class="tipus-gomb aktiv" data-tipus="palcas">Pálcás</button>
+      <button class="tipus-gomb" data-tipus="zartszelveny">Zártszelvény</button>
+      <button class="tipus-gomb" data-tipus="lemezes">Lemezes</button>
+      <button class="tipus-gomb" data-tipus="lamella">Lamellás</button>
+    </div>
+
+    <div class="mezo" style="margin-top: 12px;" id="palca-mezo">
+      <label>Pálcaköz <span class="ertek" id="l-palcakoz">100 mm</span></label>
+      <input type="range" id="palcakoz" min="40" max="200" step="10" value="100">
+    </div>
+
+    <h2>Megjelenés</h2>
+    <div class="mezo">
+      <label>Szín</label>
+      <div class="szinek" id="szinek">
+        <button class="szin-gomb aktiv" data-szin="#2c3e50" style="background:#2c3e50" title="Antracit"></button>
+        <button class="szin-gomb" data-szin="#1a1a1a" style="background:#1a1a1a" title="Fekete"></button>
+        <button class="szin-gomb" data-szin="#7f8c8d" style="background:#7f8c8d" title="Szürke"></button>
+        <button class="szin-gomb" data-szin="#8B4513" style="background:#8B4513" title="Barna"></button>
+        <button class="szin-gomb" data-szin="#2e8b57" style="background:#2e8b57" title="Zöld"></button>
+        <button class="szin-gomb" data-szin="#c0392b" style="background:#c0392b" title="Piros"></button>
+        <button class="szin-gomb" data-szin="#f5f5f5" style="background:#f5f5f5" title="Fehér"></button>
+      </div>
+    </div>
+
+    <h2>Kapu</h2>
+    <label class="toggle">
+      <input type="checkbox" id="kapu-be">
+      <span>Kapu a kerítésben</span>
+    </label>
+
+    <div class="mezo" style="margin-top: 10px;" id="kapu-beall" style="display:none">
+      <label>Kapu szélessége <span class="ertek" id="l-kapu-szel">4,0 m</span></label>
+      <input type="range" id="kapu-szel" min="0.8" max="6" step="0.1" value="4">
+      <label style="margin-top: 10px;">Pozíció <span class="ertek" id="l-kapu-poz">50%</span></label>
+      <input type="range" id="kapu-poz" min="10" max="90" step="5" value="50">
+    </div>
+
+  </aside>
+
+  <!-- NÉZET -->
+  <section class="megjelenito">
+    <div class="nezet-valaszto">
+      <button class="nezet-gomb aktiv" data-nezet="3d">🏗 3D</button>
+      <button class="nezet-gomb" data-nezet="2d">📐 2D oldalnézet</button>
+    </div>
+
+    <div class="nezet-tartaly">
+      <div class="nezet rejtett" id="nezet-2d">
+        <div id="svg-keret"></div>
+      </div>
+      <div class="nezet" id="nezet-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="tipp">Egér: forgatás · Görgő: nagyítás · Jobb gomb: mozgatás</div>
+      </div>
+    </div>
+
+    <div class="osszegzes">
+      <div class="osszegzes-mezo"><small>Oszlopok</small><strong id="o-oszlop">9 db</strong></div>
+      <div class="osszegzes-mezo"><small>Mezők</small><strong id="o-mezo">8 db</strong></div>
+      <div class="osszegzes-mezo"><small>Felület</small><strong id="o-felulet">36 m²</strong></div>
+      <div class="osszegzes-mezo"><small>Becsült súly</small><strong id="o-suly">~234 kg</strong></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- THREE.JS IMPORTMAP -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ===== ÁLLAPOT =====
+const a = {
+  hossz: 20,
+  magassag: 1.8,
+  oszloptav: 2.5,
+  tipus: 'palcas',
+  palcakoz: 100,
+  szin: '#2c3e50',
+  kapuBe: false,
+  kapuSzel: 4,
+  kapuPoz: 50,
+  nezet: '3d',
+};
+
+// ===== SZÁMÍTÁS =====
+function szamol() {
+  const kapuHossz = a.kapuBe ? a.kapuSzel : 0;
+  const netto = Math.max(0, a.hossz - kapuHossz);
+  const mezok = Math.max(1, Math.ceil(netto / a.oszloptav));
+  const oszlopok = mezok + 1 + (a.kapuBe ? 2 : 0);
+  const felulet = a.hossz * a.magassag;
+  const suly = Math.round(felulet * 6.5);
+  return { mezok, oszlopok, felulet: Math.round(felulet * 10) / 10, suly };
+}
+
+function frissitOsszegzes() {
+  const sz = szamol();
+  document.getElementById('o-oszlop').textContent = sz.oszlopok + ' db';
+  document.getElementById('o-mezo').textContent = sz.mezok + ' db';
+  document.getElementById('o-felulet').textContent = sz.felulet.toString().replace('.', ',') + ' m²';
+  document.getElementById('o-suly').textContent = '~' + sz.suly + ' kg';
+}
+
+// ===== 2D SVG =====
+function rajzol2D() {
+  const W = 900, H = 320;
+  const PL = 50, PR = 30, PT = 40, PB = 60;
+  const DW = W - PL - PR, DH = H - PT - PB;
+  const GY = PT + DH;
+
+  const sx = DW / a.hossz;
+  const fH = DH * 0.85;
+  const fT = GY - fH;
+
+  // Szegmensek
+  const szegmensek = [];
+  if (a.kapuBe) {
+    const kapuKozep = (a.kapuPoz / 100) * a.hossz;
+    const kapuKezdet = Math.max(0, Math.min(a.hossz - a.kapuSzel, kapuKozep - a.kapuSzel / 2));
+    if (kapuKezdet > 0) szegmensek.push({ x: PL, w: kapuKezdet * sx, tip: 'k' });
+    szegmensek.push({ x: PL + kapuKezdet * sx, w: a.kapuSzel * sx, tip: 'kapu' });
+    const utanna = kapuKezdet + a.kapuSzel;
+    if (utanna < a.hossz) szegmensek.push({ x: PL + utanna * sx, w: (a.hossz - utanna) * sx, tip: 'k' });
+  } else {
+    szegmensek.push({ x: PL, w: DW, tip: 'k' });
+  }
+
+  // Oszlopok
+  const oszlopX = new Set();
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') {
+      const m = s.w / sx;
+      const n = Math.max(2, Math.round(m / a.oszloptav) + 1);
+      for (let i = 0; i < n; i++) oszlopX.add(Math.round(s.x + (i / (n - 1)) * s.w));
+    } else {
+      oszlopX.add(Math.round(s.x));
+      oszlopX.add(Math.round(s.x + s.w));
+    }
+  });
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<rect x="0" y="0" width="${W}" height="${GY}" fill="#e0f2fe"/>`;
+  svg += `<rect x="0" y="${GY}" width="${W}" height="${H-GY}" fill="#d4c59a"/>`;
+  svg += `<line x1="0" y1="${GY}" x2="${W}" y2="${GY}" stroke="#b8956a" stroke-width="2"/>`;
+
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') svg += panel2D(s.x, fT, s.w, fH);
+    else svg += kapu2D(s.x, fT, s.w, fH);
+  });
+
+  // Oszlopok
+  [...oszlopX].forEach(x => {
+    svg += `<rect x="${x-5}" y="${GY}" width="10" height="30" fill="${a.szin}" opacity="0.3"/>`;
+    svg += `<rect x="${x-5}" y="${fT-5}" width="10" height="${fH+5}" fill="${a.szin}"/>`;
+    svg += `<rect x="${x-7}" y="${fT-10}" width="14" height="6" fill="${a.szin}"/>`;
+  });
+
+  // Méretvonalak
+  svg += `<line x1="${PL-25}" y1="${fT}" x2="${PL-25}" y2="${GY}" stroke="#64748b" stroke-width="1"/>`;
+  svg += `<text x="${PL-30}" y="${(fT+GY)/2}" text-anchor="middle" font-size="12" fill="#475569" font-weight="600" transform="rotate(-90 ${PL-30} ${(fT+GY)/2})">${a.magassag.toString().replace('.',',')} m</text>`;
+  svg += `<line x1="${PL}" y1="${GY+25}" x2="${W-PR}" y2="${GY+25}" stroke="#64748b" stroke-width="1"/>`;
+  svg += `<text x="${W/2}" y="${GY+42}" text-anchor="middle" font-size="13" fill="#475569" font-weight="600">${a.hossz.toString().replace('.',',')} m</text>`;
+
+  svg += `</svg>`;
+  document.getElementById('svg-keret').innerHTML = svg;
+}
+
+function panel2D(x, y, w, h) {
+  if (a.tipus === 'palcas') {
+    const sp = Math.max(6, Math.min(16, a.palcakoz / 1000 * (w / (w/1000 * 1000) * 1000) / 10));
+    const spacing = Math.max(6, a.palcakoz / 30);
+    let r = '';
+    for (let rx = x + spacing/2; rx < x + w - 2; rx += spacing) {
+      r += `<line x1="${rx.toFixed(1)}" y1="${y}" x2="${rx.toFixed(1)}" y2="${y+h}" stroke="${a.szin}" stroke-width="2.5"/>`;
+    }
+    return r;
+  }
+  if (a.tipus === 'lemezes') {
+    return `<rect x="${x+1}" y="${y}" width="${w-2}" height="${h}" fill="${a.szin}" opacity="0.92"/>`;
+  }
+  if (a.tipus === 'lamella') {
+    const n = Math.max(3, Math.round(h / 15));
+    const sp = h / n;
+    let r = '';
+    for (let i = 0; i < n; i++) {
+      r += `<rect x="${x+1}" y="${(y + i*sp + 1).toFixed(1)}" width="${w-2}" height="${(sp*0.7).toFixed(1)}" fill="${a.szin}" rx="0.5"/>`;
+    }
+    return r;
+  }
+  // zartszelveny
+  const fw = 2.5, n = 3, sp = h/(n+1);
+  let r = `<rect x="${x+1}" y="${y}" width="${w-2}" height="${h}" fill="${a.szin}" opacity="0.08"/>`;
+  r += `<rect x="${x+1}" y="${y}" width="${w-2}" height="${fw}" fill="${a.szin}"/>`;
+  r += `<rect x="${x+1}" y="${y+h-fw}" width="${w-2}" height="${fw}" fill="${a.szin}"/>`;
+  for (let i = 1; i <= n; i++) {
+    r += `<rect x="${x+1}" y="${(y + sp*i - fw/2).toFixed(1)}" width="${w-2}" height="${fw}" fill="${a.szin}"/>`;
+  }
+  return r;
+}
+
+function kapu2D(x, y, w, h) {
+  return `<rect x="${x+2}" y="${y}" width="${w-4}" height="${h}" fill="#f97316" opacity="0.15" rx="3"/>
+          <rect x="${x+2}" y="${y}" width="${w-4}" height="${h}" fill="none" stroke="#f97316" stroke-width="2" rx="3" stroke-dasharray="8,4"/>
+          <text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="14" fill="#f97316" font-weight="700">KAPU</text>`;
+}
+
+// ===== 3D THREE.JS =====
+let scene, camera, renderer, controls;
+let keritescsoport;
+
+function init3D() {
+  const canvas = document.getElementById('canvas-3d');
+  const w = canvas.parentElement.clientWidth;
+  const h = canvas.parentElement.clientHeight;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xcfe4f4);
+  scene.fog = new THREE.Fog(0xcfe4f4, 40, 120);
+
+  camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 200);
+  camera.position.set(18, 8, 18);
+
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  // Fények
+  const amb = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(amb);
+
+  const nap = new THREE.DirectionalLight(0xffffff, 1.1);
+  nap.position.set(15, 25, 15);
+  nap.castShadow = true;
+  nap.shadow.mapSize.set(2048, 2048);
+  nap.shadow.camera.left = -30;
+  nap.shadow.camera.right = 30;
+  nap.shadow.camera.top = 30;
+  nap.shadow.camera.bottom = -30;
+  scene.add(nap);
+
+  // Talaj
+  const talajGeo = new THREE.PlaneGeometry(200, 200);
+  const talajMat = new THREE.MeshStandardMaterial({ color: 0x8fba6f, roughness: 0.95 });
+  const talaj = new THREE.Mesh(talajGeo, talajMat);
+  talaj.rotation.x = -Math.PI / 2;
+  talaj.receiveShadow = true;
+  scene.add(talaj);
+
+  // Rács a talajon
+  const racs = new THREE.GridHelper(60, 30, 0x7ca05f, 0x7ca05f);
+  racs.position.y = 0.01;
+  scene.add(racs);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 4;
+  controls.maxDistance = 60;
+  controls.maxPolarAngle = Math.PI / 2 - 0.05;
+  controls.target.set(0, 1, 0);
+
+  keritescsoport = new THREE.Group();
+  scene.add(keritescsoport);
+
+  window.addEventListener('resize', resize3D);
+
+  animal();
+}
+
+function resize3D() {
+  const canvas = document.getElementById('canvas-3d');
+  const w = canvas.parentElement.clientWidth;
+  const h = canvas.parentElement.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+function animal() {
+  requestAnimationFrame(animal);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+function tisztitKeritev() {
+  while (keritescsoport.children.length) {
+    const obj = keritescsoport.children[0];
+    keritescsoport.remove(obj);
+    obj.traverse(c => {
+      if (c.geometry) c.geometry.dispose();
+      if (c.material) c.material.dispose();
+    });
+  }
+}
+
+function epitKeritev() {
+  tisztitKeritev();
+
+  const szin = new THREE.Color(a.szin);
+  const mat = new THREE.MeshStandardMaterial({ color: szin, roughness: 0.5, metalness: 0.4 });
+  const ojszin = new THREE.Color(a.szin).multiplyScalar(0.75);
+  const ojmat = new THREE.MeshStandardMaterial({ color: ojszin, roughness: 0.6, metalness: 0.5 });
+
+  const H = a.magassag;
+  const L = a.hossz;
+  const lstart = -L / 2;
+
+  // Szegmensek
+  const szegmensek = [];
+  if (a.kapuBe) {
+    const kapuKozep = (a.kapuPoz / 100) * L - L / 2;
+    const kapuKezdet = Math.max(-L/2, Math.min(L/2 - a.kapuSzel, kapuKozep - a.kapuSzel / 2));
+    if (kapuKezdet > -L/2) szegmensek.push({ x1: -L/2, x2: kapuKezdet, tip: 'k' });
+    szegmensek.push({ x1: kapuKezdet, x2: kapuKezdet + a.kapuSzel, tip: 'kapu' });
+    if (kapuKezdet + a.kapuSzel < L/2) szegmensek.push({ x1: kapuKezdet + a.kapuSzel, x2: L/2, tip: 'k' });
+  } else {
+    szegmensek.push({ x1: -L/2, x2: L/2, tip: 'k' });
+  }
+
+  // Oszlop pozíciók
+  const oszlopPoz = new Set();
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') {
+      const len = s.x2 - s.x1;
+      const n = Math.max(2, Math.round(len / a.oszloptav) + 1);
+      for (let i = 0; i < n; i++) {
+        const x = s.x1 + (i / (n - 1)) * len;
+        oszlopPoz.add(Math.round(x * 100) / 100);
+      }
+    } else {
+      oszlopPoz.add(Math.round(s.x1 * 100) / 100);
+      oszlopPoz.add(Math.round(s.x2 * 100) / 100);
+    }
+  });
+
+  // Oszlopok
+  oszlopPoz.forEach(x => {
+    const oszlopGeo = new THREE.BoxGeometry(0.08, H + 0.2, 0.08);
+    const oszlop = new THREE.Mesh(oszlopGeo, ojmat);
+    oszlop.position.set(x, (H + 0.2) / 2, 0);
+    oszlop.castShadow = true;
+    keritescsoport.add(oszlop);
+
+    // Oszlopsapka
+    const sapka = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 0.1), ojmat);
+    sapka.position.set(x, H + 0.22, 0);
+    sapka.castShadow = true;
+    keritescsoport.add(sapka);
+  });
+
+  // Panelek
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') {
+      const len = s.x2 - s.x1;
+      const n = Math.max(1, Math.round(len / a.oszloptav));
+      for (let i = 0; i < n; i++) {
+        const pX1 = s.x1 + (i / n) * len + 0.04;
+        const pX2 = s.x1 + ((i + 1) / n) * len - 0.04;
+        epitPanel(pX1, pX2, H, mat);
+      }
+    } else {
+      epitKapu(s.x1, s.x2, H, mat, ojmat);
+    }
+  });
+}
+
+function epitPanel(x1, x2, H, mat) {
+  const szel = x2 - x1;
+  if (szel <= 0) return;
+  const kozep = (x1 + x2) / 2;
+
+  if (a.tipus === 'palcas') {
+    // Vízszintes keret
+    const sp = (H - 0.1) / 4;
+    for (let i = 0; i < 2; i++) {
+      const y = 0.1 + i * (H - 0.2);
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.03), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      keritescsoport.add(k);
+    }
+    // Függőleges pálcák
+    const kozM = a.palcakoz / 1000; // mm -> m
+    const n = Math.max(2, Math.floor(szel / kozM));
+    for (let i = 1; i < n; i++) {
+      const x = x1 + (i / n) * szel;
+      const palca = new THREE.Mesh(new THREE.BoxGeometry(0.015, H - 0.05, 0.015), mat);
+      palca.position.set(x, (H - 0.05) / 2 + 0.025, 0);
+      palca.castShadow = true;
+      keritescsoport.add(palca);
+    }
+  } else if (a.tipus === 'lemezes') {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(szel, H - 0.05, 0.02), mat);
+    panel.position.set(kozep, H / 2, 0);
+    panel.castShadow = true;
+    keritescsoport.add(panel);
+  } else if (a.tipus === 'lamella') {
+    const lamellaDb = Math.max(6, Math.round((H - 0.05) / 0.1));
+    const tavolsag = (H - 0.05) / lamellaDb;
+    for (let i = 0; i < lamellaDb; i++) {
+      const y = 0.025 + (i + 0.5) * tavolsag;
+      const lam = new THREE.Mesh(new THREE.BoxGeometry(szel, tavolsag * 0.7, 0.03), mat);
+      lam.position.set(kozep, y, 0);
+      lam.castShadow = true;
+      keritescsoport.add(lam);
+    }
+  } else { // zartszelveny
+    // Felső és alsó keret
+    for (let i = 0; i < 2; i++) {
+      const y = i === 0 ? 0.06 : H - 0.06;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.04), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      keritescsoport.add(k);
+    }
+    // 3 vízszintes vázelem
+    for (let i = 1; i <= 3; i++) {
+      const y = (H / 4) * i;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.04), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      keritescsoport.add(k);
+    }
+    // Oldalsó függőleges keretek
+    for (let i = 0; i < 2; i++) {
+      const x = i === 0 ? x1 + 0.03 : x2 - 0.03;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(0.04, H - 0.05, 0.04), mat);
+      k.position.set(x, H / 2, 0);
+      k.castShadow = true;
+      keritescsoport.add(k);
+    }
+  }
+}
+
+function epitKapu(x1, x2, H, mat, oszlopMat) {
+  const szel = x2 - x1;
+  const kozep = (x1 + x2) / 2;
+
+  // Kapukeret (oszlopok)
+  [x1, x2].forEach(x => {
+    const oszlop = new THREE.Mesh(new THREE.BoxGeometry(0.1, H + 0.25, 0.1), oszlopMat);
+    oszlop.position.set(x, (H + 0.25) / 2, 0);
+    oszlop.castShadow = true;
+    keritescsoport.add(oszlop);
+  });
+
+  // Felső gerenda
+  const gerenda = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.06, 0.06), mat);
+  gerenda.position.set(kozep, H - 0.03, 0);
+  gerenda.castShadow = true;
+  keritescsoport.add(gerenda);
+
+  // Alsó gerenda
+  const alsoGer = new THREE.Mesh(new THREE.BoxGeometry(szel - 0.1, 0.06, 0.06), mat);
+  alsoGer.position.set(kozep, 0.05, 0);
+  alsoGer.castShadow = true;
+  keritescsoport.add(alsoGer);
+
+  // Kapupálcák
+  const palcadb = Math.max(5, Math.floor(szel / 0.12));
+  for (let i = 1; i < palcadb; i++) {
+    const x = x1 + 0.08 + (i / palcadb) * (szel - 0.16);
+    const palca = new THREE.Mesh(new THREE.BoxGeometry(0.02, H - 0.15, 0.02), mat);
+    palca.position.set(x, (H - 0.15) / 2 + 0.08, 0);
+    palca.castShadow = true;
+    keritescsoport.add(palca);
+  }
+
+  // Kiegészítő keret középen (dísz)
+  const kozepso = new THREE.Mesh(new THREE.BoxGeometry(szel - 0.1, 0.04, 0.04), mat);
+  kozepso.position.set(kozep, H * 0.6, 0);
+  kozepso.castShadow = true;
+  keritescsoport.add(kozepso);
+}
+
+// ===== FRISSÍTÉS =====
+function frissitMinden() {
+  rajzol2D();
+  if (scene) epitKeritev();
+  frissitOsszegzes();
+}
+
+// ===== ESEMÉNYEK =====
+function init() {
+  const slider = (id, key, unit, suffix = '') => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      a[key] = parseFloat(el.value);
+      const cimke = document.getElementById('l-' + id);
+      if (cimke) cimke.textContent = a[key].toString().replace('.', ',') + suffix;
+      frissitMinden();
+    });
+  };
+
+  slider('hossz', 'hossz', 'm', ' m');
+  slider('magassag', 'magassag', 'm', ' m');
+  slider('oszloptav', 'oszloptav', 'm', ' m');
+  slider('palcakoz', 'palcakoz', 'mm', ' mm');
+  slider('kapu-szel', 'kapuSzel', 'm', ' m');
+
+  document.getElementById('kapu-poz').addEventListener('input', e => {
+    a.kapuPoz = parseInt(e.target.value);
+    document.getElementById('l-kapu-poz').textContent = a.kapuPoz + '%';
+    frissitMinden();
+  });
+
+  // Típus
+  document.querySelectorAll('[data-tipus]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      a.tipus = btn.dataset.tipus;
+      document.querySelectorAll('[data-tipus]').forEach(b => b.classList.remove('aktiv'));
+      btn.classList.add('aktiv');
+      document.getElementById('palca-mezo').style.display = a.tipus === 'palcas' ? '' : 'none';
+      frissitMinden();
+    });
+  });
+
+  // Szín
+  document.querySelectorAll('[data-szin]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      a.szin = btn.dataset.szin;
+      document.querySelectorAll('[data-szin]').forEach(b => b.classList.remove('aktiv'));
+      btn.classList.add('aktiv');
+      frissitMinden();
+    });
+  });
+
+  // Kapu
+  document.getElementById('kapu-be').addEventListener('change', e => {
+    a.kapuBe = e.target.checked;
+    document.getElementById('kapu-beall').style.display = a.kapuBe ? '' : 'none';
+    frissitMinden();
+  });
+
+  // Nézet váltó
+  document.querySelectorAll('[data-nezet]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      a.nezet = btn.dataset.nezet;
+      document.querySelectorAll('[data-nezet]').forEach(b => b.classList.remove('aktiv'));
+      btn.classList.add('aktiv');
+      document.getElementById('nezet-2d').classList.toggle('rejtett', a.nezet !== '2d');
+      document.getElementById('nezet-3d').classList.toggle('rejtett', a.nezet !== '3d');
+      if (a.nezet === '3d') resize3D();
+    });
+  });
+
+  // Eleinte rejtsük el a kapu beállítást
+  document.getElementById('kapu-beall').style.display = 'none';
+
+  init3D();
+  frissitMinden();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
