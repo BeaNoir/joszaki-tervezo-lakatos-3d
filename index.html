@@ -250,6 +250,202 @@
     font-size: 12px;
     pointer-events: none;
   }
+
+  /* =========================================== */
+  /* ÚJ: OLDAL KEZELŐ + ÁR DOBOZ (nem módosítja a meglévőt) */
+  /* =========================================== */
+  .oldal-valaszto {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--vszurke);
+  }
+  .oldal-valaszto h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0;
+    border: none;
+  }
+  .oldal-valaszto h2 small {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--szurke);
+  }
+  .oldal-tabok {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .oldal-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: white;
+    border: 1.5px solid var(--vszurke);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--szurke);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .oldal-tab:hover { border-color: var(--naran); }
+  .oldal-tab.aktiv {
+    background: var(--naran);
+    color: white;
+    border-color: var(--naran);
+  }
+  .oldal-tab .tab-torol {
+    background: rgba(255,255,255,.3);
+    border: none;
+    color: inherit;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .oldal-tab.aktiv .tab-torol { display: inline-flex; }
+  .oldal-tab .tab-torol:hover { background: rgba(255,255,255,.55); }
+  .uj-oldal-btn {
+    width: 100%;
+    padding: 6px;
+    background: white;
+    border: 1.5px dashed var(--vszurke);
+    border-radius: 6px;
+    color: var(--szurke);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .uj-oldal-btn:hover {
+    border-color: var(--naran);
+    color: var(--naran);
+    background: #fff7ed;
+  }
+
+  /* Ár doboz */
+  .ar-doboz {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    color: white;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--vszurke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    gap: 12px;
+  }
+  .ar-doboz-bal { flex: 1; min-width: 0; }
+  .ar-cimke {
+    font-size: 10px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .ar-ertek {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--naran);
+    line-height: 1.1;
+  }
+  .ar-reszletek {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .ar-reszletek span { font-variant-numeric: tabular-nums; }
+  .ar-reszletek strong { color: white; }
+  .ar-info-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,.3);
+    color: white;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background .15s;
+  }
+  .ar-info-btn:hover { background: rgba(255,255,255,.1); }
+  .ar-reszletezo {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 16px;
+    background: white;
+    color: var(--sotet);
+    padding: 12px 14px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    font-size: 12px;
+    min-width: 260px;
+    max-width: 90vw;
+    z-index: 50;
+    display: none;
+  }
+  .ar-reszletezo.aktiv { display: block; }
+  .ar-reszletezo table { width: 100%; border-collapse: collapse; }
+  .ar-reszletezo td { padding: 3px 0; }
+  .ar-reszletezo td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ar-reszletezo tr.oldal-cim td {
+    padding-top: 8px;
+    color: var(--sotet);
+    font-weight: 700;
+    border-top: 1px dashed var(--vszurke);
+  }
+  .ar-reszletezo tr.osszesen td {
+    border-top: 2px solid var(--vszurke);
+    padding-top: 8px;
+    font-weight: 700;
+    color: var(--naran);
+    font-size: 14px;
+  }
+  .ar-reszletezo .ar-forras {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--vszurke);
+    font-size: 10px;
+    color: var(--szurke);
+    line-height: 1.5;
+  }
+  .ar-reszletezo .ar-forras a { color: var(--naran); text-decoration: none; }
+  .ar-reszletezo .ar-forras a:hover { text-decoration: underline; }
+
+  /* 2D jelző: melyik oldal */
+  .oldal-jelzo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--naran);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  @media (max-width: 540px) {
+    .ar-doboz { flex-direction: column; align-items: stretch; }
+    .ar-reszletek { align-items: flex-start; }
+    .ar-reszletezo { right: 8px; left: 8px; max-width: none; }
+  }
 </style>
 </head>
 <body>
@@ -266,6 +462,14 @@
 
   <!-- BEÁLLÍTÁSOK -->
   <aside class="panel">
+
+    <!-- ÚJ: Több oldal kezelő (saroktelek támogatás) -->
+    <div class="oldal-valaszto">
+      <h2>Oldalak <small id="oldal-szamlalo">1 oldal</small></h2>
+      <div class="oldal-tabok" id="oldal-tabok"></div>
+      <button class="uj-oldal-btn" id="uj-oldal-btn">+ Új oldal hozzáadása</button>
+    </div>
+
     <h2>Méretek</h2>
 
     <div class="mezo">
@@ -339,6 +543,31 @@
       <div class="nezet" id="nezet-3d">
         <canvas id="canvas-3d"></canvas>
         <div class="tipp">Egér: forgatás · Görgő: nagyítás · Jobb gomb: mozgatás</div>
+      </div>
+      <!-- ÚJ: Melyik oldalt nézzük (csak ha több van) -->
+      <div class="oldal-jelzo" id="oldal-jelzo" style="display:none"></div>
+    </div>
+
+    <!-- ÚJ: Ár doboz -->
+    <div class="ar-doboz">
+      <div class="ar-doboz-bal">
+        <div class="ar-cimke">Becsült teljes ár</div>
+        <div class="ar-ertek" id="ar-ertek">– Ft</div>
+      </div>
+      <div class="ar-reszletek">
+        <span>Anyag: <strong id="ar-anyag">–</strong></span>
+        <span>Munkadíj: <strong id="ar-munka">–</strong></span>
+        <button class="ar-info-btn" id="ar-info-btn">Részletezés</button>
+      </div>
+      <div class="ar-reszletezo" id="ar-reszletezo">
+        <table><tbody id="ar-reszletezo-tbody"></tbody></table>
+        <div class="ar-forras">
+          Referencia árak:
+          <a href="https://joszaki.hu/arak/lakatos-munka" target="_blank" rel="noopener">joszaki.hu</a> ·
+          <a href="https://www.korr-ekt.hu/araink_lakatos_ipari_munkak.html" target="_blank" rel="noopener">korr-ekt.hu</a> ·
+          <a href="https://www.kapusziget.hu/lakatos-munkak/" target="_blank" rel="noopener">kapusziget.hu</a>
+          <br><em>Csak tájékoztató jellegű becslés.</em>
+        </div>
       </div>
     </div>
 
@@ -852,6 +1081,487 @@ function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+// ============================================================
+// ÚJ FUNKCIÓK - nem módosítja a meglévő kódot, csak bővíti
+// ============================================================
+
+// Referencia árak (2026-os Ft árak):
+// Források: joszaki.hu, korr-ekt.hu (5–15 000 Ft/m²), kapusziget.hu (12 700 Ft/óra lakatos)
+const ARAK = {
+  tipus: {
+    palcas: 11000,         // Ft/m² anyag+felületkezelés
+    zartszelveny: 12000,   // Ft/m²
+    lemezes: 13000,        // Ft/m²
+    lamella: 16000,        // Ft/m² (prémium)
+  },
+  oszlop: 8500,            // Ft/db (beton+szerelés)
+  kapuAlap: 150000,        // Ft (keret, zsanér, zár)
+  kapuPerM2: 35000,        // Ft/m² kitöltés
+  kapuAutomata: 0,         // automata nincs külön állítva itt
+  munkadijPerM: 3500,      // Ft/folyóméter helyszíni szerelés
+  felmeres: 15000,         // Ft fix
+};
+
+// Aktív oldal állapotát mentő / betöltő snapshot
+function snapshotAktiv(nev) {
+  return {
+    nev,
+    hossz: a.hossz,
+    magassag: a.magassag,
+    oszloptav: a.oszloptav,
+    tipus: a.tipus,
+    palcakoz: a.palcakoz,
+    szin: a.szin,
+    kapuBe: a.kapuBe,
+    kapuSzel: a.kapuSzel,
+    kapuPoz: a.kapuPoz,
+  };
+}
+
+let oldalak = [snapshotAktiv('Utcai oldal')];
+let aktivOldal = 0;
+
+function mentesAktivOldal() {
+  if (oldalak[aktivOldal]) {
+    const nev = oldalak[aktivOldal].nev;
+    oldalak[aktivOldal] = snapshotAktiv(nev);
+  }
+}
+
+function ftFormazas(n) {
+  return Math.round(n).toLocaleString('hu-HU') + ' Ft';
+}
+
+// UI sliderek értékeinek frissítése egy oldal alapján
+function betoltOldal(idx) {
+  const o = oldalak[idx];
+  if (!o) return;
+  a.hossz = o.hossz;
+  a.magassag = o.magassag;
+  a.oszloptav = o.oszloptav;
+  a.tipus = o.tipus;
+  a.palcakoz = o.palcakoz;
+  a.szin = o.szin;
+  a.kapuBe = o.kapuBe;
+  a.kapuSzel = o.kapuSzel;
+  a.kapuPoz = o.kapuPoz;
+
+  document.getElementById('hossz').value = a.hossz;
+  document.getElementById('l-hossz').textContent = a.hossz.toString().replace('.', ',') + ' m';
+  document.getElementById('magassag').value = a.magassag;
+  document.getElementById('l-magassag').textContent = a.magassag.toString().replace('.', ',') + ' m';
+  document.getElementById('oszloptav').value = a.oszloptav;
+  document.getElementById('l-oszloptav').textContent = a.oszloptav.toString().replace('.', ',') + ' m';
+  document.getElementById('palcakoz').value = a.palcakoz;
+  document.getElementById('l-palcakoz').textContent = a.palcakoz + ' mm';
+  document.getElementById('kapu-szel').value = a.kapuSzel;
+  document.getElementById('l-kapu-szel').textContent = a.kapuSzel.toString().replace('.', ',') + ' m';
+  document.getElementById('kapu-poz').value = a.kapuPoz;
+  document.getElementById('l-kapu-poz').textContent = a.kapuPoz + '%';
+  document.getElementById('kapu-be').checked = a.kapuBe;
+  document.getElementById('kapu-beall').style.display = a.kapuBe ? '' : 'none';
+
+  document.querySelectorAll('[data-tipus]').forEach(b => {
+    b.classList.toggle('aktiv', b.dataset.tipus === a.tipus);
+  });
+  document.querySelectorAll('[data-szin]').forEach(b => {
+    b.classList.toggle('aktiv', b.dataset.szin === a.szin);
+  });
+  document.getElementById('palca-mezo').style.display = a.tipus === 'palcas' ? '' : 'none';
+}
+
+function ujOldal() {
+  mentesAktivOldal();
+  const oldalNevek = ['Utcai oldal', 'Jobb oldal', 'Hátsó oldal', 'Bal oldal'];
+  const nev = oldalNevek[oldalak.length] || `${oldalak.length + 1}. oldal`;
+  oldalak.push({
+    nev,
+    hossz: 15,
+    magassag: a.magassag,
+    oszloptav: 2.5,
+    tipus: a.tipus,
+    palcakoz: a.palcakoz,
+    szin: a.szin,
+    kapuBe: false,
+    kapuSzel: 4,
+    kapuPoz: 50,
+  });
+  aktivOldal = oldalak.length - 1;
+  betoltOldal(aktivOldal);
+  renderOldalTabok();
+  frissitMinden();
+}
+
+function torlodOldal(idx) {
+  if (oldalak.length <= 1) return;
+  oldalak.splice(idx, 1);
+  if (aktivOldal >= oldalak.length) aktivOldal = oldalak.length - 1;
+  else if (idx < aktivOldal) aktivOldal--;
+  betoltOldal(aktivOldal);
+  renderOldalTabok();
+  frissitMinden();
+}
+
+function oldalValasztas(idx) {
+  if (idx === aktivOldal) return;
+  mentesAktivOldal();
+  aktivOldal = idx;
+  betoltOldal(idx);
+  renderOldalTabok();
+  frissitMinden();
+}
+
+function renderOldalTabok() {
+  const tartaly = document.getElementById('oldal-tabok');
+  if (!tartaly) return;
+  tartaly.innerHTML = oldalak.map((o, i) => `
+    <button class="oldal-tab${i === aktivOldal ? ' aktiv' : ''}" data-idx="${i}">
+      <span>${o.nev}</span>
+      ${oldalak.length > 1 ? `<span class="tab-torol" data-torol="${i}" title="Törlés">✕</span>` : ''}
+    </button>
+  `).join('');
+
+  tartaly.querySelectorAll('.oldal-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      if (e.target.classList.contains('tab-torol')) {
+        e.stopPropagation();
+        torlodOldal(parseInt(e.target.dataset.torol));
+      } else {
+        oldalValasztas(parseInt(tab.dataset.idx));
+      }
+    });
+  });
+
+  const szam = document.getElementById('oldal-szamlalo');
+  if (szam) szam.textContent = oldalak.length + ' oldal';
+
+  const jelzo = document.getElementById('oldal-jelzo');
+  if (jelzo) {
+    if (oldalak.length > 1) {
+      jelzo.textContent = `▸ ${oldalak[aktivOldal].nev}`;
+      jelzo.style.display = '';
+    } else {
+      jelzo.style.display = 'none';
+    }
+  }
+}
+
+// ÁR SZÁMÍTÁS - minden oldalt összegez
+function arSzamol() {
+  let arAnyag = 0, arOszlop = 0, arKapu = 0, arMunka = 0;
+  const tipusNevek = { palcas: 'Pálcás', zartszelveny: 'Zártszelvény', lemezes: 'Lemezes', lamella: 'Lamellás' };
+  const oldalReszletek = [];
+
+  oldalak.forEach(o => {
+    const felulet = o.hossz * o.magassag;
+    const anyagAr = Math.round(felulet * (ARAK.tipus[o.tipus] || ARAK.tipus.palcas));
+
+    const kapuHossz = o.kapuBe ? o.kapuSzel : 0;
+    const netto = Math.max(0, o.hossz - kapuHossz);
+    const mezok = Math.max(1, Math.ceil(netto / o.oszloptav));
+    const oszlopokDb = mezok + 1 + (o.kapuBe ? 2 : 0);
+    const oszlopAr = oszlopokDb * ARAK.oszlop;
+
+    let kapuAr = 0;
+    if (o.kapuBe) {
+      const kapuFelulet = o.kapuSzel * o.magassag;
+      kapuAr = ARAK.kapuAlap + Math.round(kapuFelulet * ARAK.kapuPerM2);
+    }
+    const munkaAr = Math.round(o.hossz * ARAK.munkadijPerM);
+
+    arAnyag += anyagAr;
+    arOszlop += oszlopAr;
+    arKapu += kapuAr;
+    arMunka += munkaAr;
+
+    oldalReszletek.push({
+      nev: o.nev,
+      tipus: tipusNevek[o.tipus] || o.tipus,
+      hossz: o.hossz,
+      felulet,
+      anyag: anyagAr,
+      oszlop: oszlopAr,
+      kapu: kapuAr,
+      munka: munkaAr,
+    });
+  });
+
+  const felmeres = ARAK.felmeres;
+  const osszesen = arAnyag + arOszlop + arKapu + arMunka + felmeres;
+  return { arAnyag, arOszlop, arKapu, arMunka, felmeres, osszesen, oldalReszletek };
+}
+
+function frissitAr() {
+  const r = arSzamol();
+  document.getElementById('ar-ertek').textContent = ftFormazas(r.osszesen);
+  document.getElementById('ar-anyag').textContent = ftFormazas(r.arAnyag);
+  document.getElementById('ar-munka').textContent = ftFormazas(r.arMunka + r.arKapu);
+
+  let rows = '';
+  r.oldalReszletek.forEach(o => {
+    rows += `<tr class="oldal-cim"><td colspan="2">${o.nev} · ${o.tipus} · ${o.hossz.toString().replace('.', ',')} m</td></tr>`;
+    rows += `<tr><td>&nbsp;&nbsp;Anyag (${o.felulet.toFixed(1).replace('.', ',')} m²)</td><td>${ftFormazas(o.anyag)}</td></tr>`;
+    rows += `<tr><td>&nbsp;&nbsp;Oszlopok</td><td>${ftFormazas(o.oszlop)}</td></tr>`;
+    if (o.kapu > 0) rows += `<tr><td>&nbsp;&nbsp;Kapu</td><td>${ftFormazas(o.kapu)}</td></tr>`;
+    rows += `<tr><td>&nbsp;&nbsp;Munkadíj</td><td>${ftFormazas(o.munka)}</td></tr>`;
+  });
+  rows += `<tr><td>Felmérés / tervezés</td><td>${ftFormazas(r.felmeres)}</td></tr>`;
+  rows += `<tr class="osszesen"><td>Összesen (bruttó)</td><td>${ftFormazas(r.osszesen)}</td></tr>`;
+  document.getElementById('ar-reszletezo-tbody').innerHTML = rows;
+}
+
+// MULTI-OLDAL 3D RENDERELÉS (saroktelek-szerű L/U alakú layout)
+let tobboldalCsoport = null;
+
+function epitTobbOldal3D() {
+  if (!scene) return;
+
+  if (tobboldalCsoport) {
+    tobboldalCsoport.traverse(c => {
+      if (c.geometry) c.geometry.dispose();
+      if (c.material && !Array.isArray(c.material)) c.material.dispose();
+    });
+    scene.remove(tobboldalCsoport);
+    tobboldalCsoport = null;
+  }
+
+  if (oldalak.length <= 1) {
+    if (keritescsoport) keritescsoport.visible = true;
+    return;
+  }
+
+  // Ha több oldal van, a meglévő középre-rakott kerítést elrejtjük
+  if (keritescsoport) keritescsoport.visible = false;
+
+  tobboldalCsoport = new THREE.Group();
+  scene.add(tobboldalCsoport);
+
+  // Minden oldal 90°-kal elfordul az előzőhöz képest (L alak, majd U, majd zárt téglalap)
+  let cX = 0, cZ = 0;
+  oldalak.forEach((o, idx) => {
+    const iranyRad = -idx * Math.PI / 2;
+    const cs = new THREE.Group();
+    cs.position.set(cX, 0, cZ);
+    cs.rotation.y = iranyRad;
+    tobboldalCsoport.add(cs);
+
+    epitOldalMeshek(cs, o, idx === aktivOldal);
+
+    // Kurzor előrébb a helyi +X irány mentén (amit a forgatás elfordít)
+    const dx = Math.cos(iranyRad) * o.hossz;
+    const dz = -Math.sin(iranyRad) * o.hossz;
+    cX += dx;
+    cZ += dz;
+  });
+
+  // Kamera célpont középre állítása, nagy területhez tágabb nézet
+  const box = new THREE.Box3().setFromObject(tobboldalCsoport);
+  const kozep = new THREE.Vector3();
+  box.getCenter(kozep);
+  controls.target.set(kozep.x, 1, kozep.z);
+
+  const meret = box.getSize(new THREE.Vector3()).length();
+  if (meret > 22) {
+    const tav = Math.min(meret * 1.15, 55);
+    const sugár = camera.position.distanceTo(controls.target);
+    if (sugár < tav) {
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      camera.position.copy(controls.target).add(dir.multiplyScalar(tav));
+    }
+  }
+}
+
+// Egy oldal meshei adott csoportba (helyi koord: 0..hossz)
+function epitOldalMeshek(csop, o, kiemelt) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(o.szin),
+    roughness: 0.5,
+    metalness: 0.4,
+  });
+  const ojmat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(o.szin).multiplyScalar(0.75),
+    roughness: 0.6,
+    metalness: 0.5,
+  });
+  if (kiemelt) {
+    mat.emissive = new THREE.Color(0xf97316);
+    mat.emissiveIntensity = 0.06;
+  }
+
+  const H = o.magassag, L = o.hossz;
+  const szegmensek = [];
+  if (o.kapuBe) {
+    const kapuKozep = (o.kapuPoz / 100) * L;
+    const kapuKezdet = Math.max(0, Math.min(L - o.kapuSzel, kapuKozep - o.kapuSzel / 2));
+    if (kapuKezdet > 0) szegmensek.push({ x1: 0, x2: kapuKezdet, tip: 'k' });
+    szegmensek.push({ x1: kapuKezdet, x2: kapuKezdet + o.kapuSzel, tip: 'kapu' });
+    if (kapuKezdet + o.kapuSzel < L) szegmensek.push({ x1: kapuKezdet + o.kapuSzel, x2: L, tip: 'k' });
+  } else {
+    szegmensek.push({ x1: 0, x2: L, tip: 'k' });
+  }
+
+  const oszlopPoz = new Set();
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') {
+      const len = s.x2 - s.x1;
+      const n = Math.max(2, Math.round(len / o.oszloptav) + 1);
+      for (let i = 0; i < n; i++) {
+        const x = s.x1 + (i / (n - 1)) * len;
+        oszlopPoz.add(Math.round(x * 100) / 100);
+      }
+    } else {
+      oszlopPoz.add(Math.round(s.x1 * 100) / 100);
+      oszlopPoz.add(Math.round(s.x2 * 100) / 100);
+    }
+  });
+  oszlopPoz.forEach(x => {
+    const oszl = new THREE.Mesh(new THREE.BoxGeometry(0.08, H + 0.2, 0.08), ojmat);
+    oszl.position.set(x, (H + 0.2) / 2, 0);
+    oszl.castShadow = true;
+    csop.add(oszl);
+    const sapka = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 0.1), ojmat);
+    sapka.position.set(x, H + 0.22, 0);
+    sapka.castShadow = true;
+    csop.add(sapka);
+  });
+
+  szegmensek.forEach(s => {
+    if (s.tip === 'k') {
+      const len = s.x2 - s.x1;
+      const n = Math.max(1, Math.round(len / o.oszloptav));
+      for (let i = 0; i < n; i++) {
+        const pX1 = s.x1 + (i / n) * len + 0.04;
+        const pX2 = s.x1 + ((i + 1) / n) * len - 0.04;
+        epitPanelCsop(csop, pX1, pX2, H, mat, o.tipus, o.palcakoz);
+      }
+    } else {
+      epitKapuCsop(csop, s.x1, s.x2, H, mat, ojmat);
+    }
+  });
+}
+
+function epitPanelCsop(csop, x1, x2, H, mat, tipus, palcakoz) {
+  const szel = x2 - x1;
+  if (szel <= 0) return;
+  const kozep = (x1 + x2) / 2;
+
+  if (tipus === 'palcas') {
+    for (let i = 0; i < 2; i++) {
+      const y = 0.1 + i * (H - 0.2);
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.03), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      csop.add(k);
+    }
+    const kozM = palcakoz / 1000;
+    const n = Math.max(2, Math.floor(szel / kozM));
+    for (let i = 1; i < n; i++) {
+      const x = x1 + (i / n) * szel;
+      const palca = new THREE.Mesh(new THREE.BoxGeometry(0.015, H - 0.05, 0.015), mat);
+      palca.position.set(x, (H - 0.05) / 2 + 0.025, 0);
+      palca.castShadow = true;
+      csop.add(palca);
+    }
+  } else if (tipus === 'lemezes') {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(szel, H - 0.05, 0.02), mat);
+    panel.position.set(kozep, H / 2, 0);
+    panel.castShadow = true;
+    csop.add(panel);
+  } else if (tipus === 'lamella') {
+    const db = Math.max(6, Math.round((H - 0.05) / 0.1));
+    const tavolsag = (H - 0.05) / db;
+    for (let i = 0; i < db; i++) {
+      const y = 0.025 + (i + 0.5) * tavolsag;
+      const lam = new THREE.Mesh(new THREE.BoxGeometry(szel, tavolsag * 0.7, 0.03), mat);
+      lam.position.set(kozep, y, 0);
+      lam.castShadow = true;
+      csop.add(lam);
+    }
+  } else {
+    for (let i = 0; i < 2; i++) {
+      const y = i === 0 ? 0.06 : H - 0.06;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.04), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      csop.add(k);
+    }
+    for (let i = 1; i <= 3; i++) {
+      const y = (H / 4) * i;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.04, 0.04), mat);
+      k.position.set(kozep, y, 0);
+      k.castShadow = true;
+      csop.add(k);
+    }
+    for (let i = 0; i < 2; i++) {
+      const x = i === 0 ? x1 + 0.03 : x2 - 0.03;
+      const k = new THREE.Mesh(new THREE.BoxGeometry(0.04, H - 0.05, 0.04), mat);
+      k.position.set(x, H / 2, 0);
+      k.castShadow = true;
+      csop.add(k);
+    }
+  }
+}
+
+function epitKapuCsop(csop, x1, x2, H, mat, oszlopMat) {
+  const szel = x2 - x1, kozep = (x1 + x2) / 2;
+  [x1, x2].forEach(x => {
+    const oszl = new THREE.Mesh(new THREE.BoxGeometry(0.1, H + 0.25, 0.1), oszlopMat);
+    oszl.position.set(x, (H + 0.25) / 2, 0);
+    oszl.castShadow = true;
+    csop.add(oszl);
+  });
+  const gerenda = new THREE.Mesh(new THREE.BoxGeometry(szel, 0.06, 0.06), mat);
+  gerenda.position.set(kozep, H - 0.03, 0);
+  gerenda.castShadow = true;
+  csop.add(gerenda);
+  const alsoGer = new THREE.Mesh(new THREE.BoxGeometry(szel - 0.1, 0.06, 0.06), mat);
+  alsoGer.position.set(kozep, 0.05, 0);
+  alsoGer.castShadow = true;
+  csop.add(alsoGer);
+  const palcadb = Math.max(5, Math.floor(szel / 0.12));
+  for (let i = 1; i < palcadb; i++) {
+    const x = x1 + 0.08 + (i / palcadb) * (szel - 0.16);
+    const palca = new THREE.Mesh(new THREE.BoxGeometry(0.02, H - 0.15, 0.02), mat);
+    palca.position.set(x, (H - 0.15) / 2 + 0.08, 0);
+    palca.castShadow = true;
+    csop.add(palca);
+  }
+  const kozepso = new THREE.Mesh(new THREE.BoxGeometry(szel - 0.1, 0.04, 0.04), mat);
+  kozepso.position.set(kozep, H * 0.6, 0);
+  kozepso.castShadow = true;
+  csop.add(kozepso);
+}
+
+// Meglévő frissitMinden kiterjesztése - az eredeti lefut + új funkciók
+const _frissitMindenOrig = frissitMinden;
+frissitMinden = function() {
+  mentesAktivOldal();
+  _frissitMindenOrig();
+  epitTobbOldal3D();
+  frissitAr();
+};
+
+// UI esemény kötések
+document.getElementById('uj-oldal-btn').addEventListener('click', ujOldal);
+
+const _arInfoBtn = document.getElementById('ar-info-btn');
+const _arReszletezo = document.getElementById('ar-reszletezo');
+if (_arInfoBtn && _arReszletezo) {
+  _arInfoBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    _arReszletezo.classList.toggle('aktiv');
+  });
+  document.addEventListener('click', e => {
+    if (!_arReszletezo.contains(e.target) && e.target !== _arInfoBtn) {
+      _arReszletezo.classList.remove('aktiv');
+    }
+  });
+}
+
+// Induló állapot: aktív oldal szinkronizálása + első ár/tabok render
+renderOldalTabok();
+frissitAr();
 </script>
 
 </body>
